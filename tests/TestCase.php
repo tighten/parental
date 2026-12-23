@@ -60,6 +60,12 @@ class TestCase extends BaseTestCase
             $table->timestamps();
         });
 
+        Schema::create('factory_users', function ($table) {
+            $table->increments('id');
+            $table->string('type')->nullable();
+            $table->timestamps();
+        });
+
         Schema::create('parts', function ($table) {
             $table->increments('id');
             $table->string('type')->nullable();
