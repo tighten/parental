@@ -390,6 +390,34 @@ $messages = $room->messages()->childrenWithCount([
 
 This will ensure the `mentions_count` attribute is filled on instances of the `TextMessage` model, and the `attachments_count` attribute is filled on instances of the `ImageMessage` model.
 
+## Model Factories
+
+Child models can use the parent's factory, so you don't need an empty factory class for every child. Add `HasChildrenFactory` to the parent's factory and `HasParentFactory` to each child:
+
+```php
+use Parental\HasChildrenFactory;
+
+class UserFactory extends Factory
+{
+    use HasChildrenFactory;
+
+    // ...
+}
+```
+
+```php
+use Parental\HasParent;
+use Parental\HasParentFactory;
+
+class Admin extends User
+{
+    use HasParent;
+    use HasParentFactory;
+}
+```
+
+Now `Admin::factory()->create()` returns an `Admin`, using the `UserFactory` definition and states, with the type column filled in. If a child has a factory of its own (e.g. `AdminFactory`), that one is used instead.
+
 ## Laravel Nova Support
 
 If you want to use share parent Nova resources with child models, you may register the following provider at the end of the boot method of your NovaServiceProvider:
